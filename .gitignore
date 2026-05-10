@@ -1,0 +1,12 @@
+#Arquivos para serem ignorados pelo GIT
+
+build/
+
+dist/
+
+nbproject/
+
+build.xml
+
+manifest.mf
+
