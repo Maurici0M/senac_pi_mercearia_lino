@@ -9,6 +9,8 @@ public class Estoque {
     private int quantidade;
     private Date data_vencimento;
     private Date dataAtualizacao;
+    
+    private Fabricante fabricante;
 
     //CONSTRUTOR
     public Estoque(
@@ -26,6 +28,10 @@ public class Estoque {
     }
 
     //GETTER
+    public Fabricante getFabricante() {
+        return fabricante;
+    }
+    
     public int getId() {
         return id;
     }
@@ -47,6 +53,10 @@ public class Estoque {
     }
 
     //SETTER
+    public Fabricante setFabricante(Fabricante fabricante) {
+        return this.fabricante = fabricante;
+    }
+    
     public void setId(int id) {
         this.id = id;
     }

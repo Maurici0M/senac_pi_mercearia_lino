@@ -7,10 +7,23 @@ public class Telefone {
     private String numero_secundario;
 
     //CONSTRUTOR
+    public Telefone() {
+
+    }
+
     public Telefone(int id, String numero_primario, String numero_secundario) {
         this.id = id;
         this.numero_primario = numero_primario;
         this.numero_secundario = numero_secundario;
+    }
+
+    public Telefone(String numero_primario, String numero_secundario) {
+        this.numero_primario = numero_primario;
+        this.numero_secundario = numero_secundario;
+    }
+
+    public Telefone(String numero_primario) {
+        this.numero_primario = numero_primario;
     }
 
     //GETTER
