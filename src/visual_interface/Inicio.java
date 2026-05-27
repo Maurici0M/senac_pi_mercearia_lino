@@ -2,8 +2,13 @@ package visual_interface;
 
 import enums.DatePatterns;
 import formatters.DateFormatter;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class Inicio extends javax.swing.JFrame {
+    
+    ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
     
     DateFormatter formatador = new DateFormatter();
     
@@ -13,8 +18,14 @@ public class Inicio extends javax.swing.JFrame {
         setExtendedState(
             CadastroFornecedor.MAXIMIZED_BOTH
         );
-    
+        
         l_data_hora.setText(formatador.dateTimeFormatter(DatePatterns.DATA_HORA_E_SEGUNDOS));
+        
+        Runnable tarefa = () -> {
+            l_data_hora.setText(formatador.dateTimeFormatter(DatePatterns.DATA_HORA_E_SEGUNDOS));
+        };
+        
+        scheduler.scheduleAtFixedRate(tarefa, 0, 1, TimeUnit.SECONDS);
     }
 
     @SuppressWarnings("unchecked")
@@ -67,7 +78,9 @@ public class Inicio extends javax.swing.JFrame {
                 .addContainerGap(39, Short.MAX_VALUE))
         );
 
-        btn_vendas.setBackground(new java.awt.Color(198, 225, 238));
+        btn_vendas.setBackground(new java.awt.Color(0, 153, 0));
+        btn_vendas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_vendas.setForeground(new java.awt.Color(255, 255, 255));
         btn_vendas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iVendas.png"))); // NOI18N
         btn_vendas.setText("Vendas");
         btn_vendas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -77,7 +90,9 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_cadastro.setBackground(new java.awt.Color(198, 225, 238));
+        btn_cadastro.setBackground(new java.awt.Color(153, 76, 0));
+        btn_cadastro.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_cadastro.setForeground(new java.awt.Color(255, 255, 255));
         btn_cadastro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iCadastro.png"))); // NOI18N
         btn_cadastro.setText("Cadastro");
         btn_cadastro.addActionListener(new java.awt.event.ActionListener() {
@@ -86,7 +101,9 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_estoque.setBackground(new java.awt.Color(198, 225, 238));
+        btn_estoque.setBackground(new java.awt.Color(0, 51, 102));
+        btn_estoque.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_estoque.setForeground(new java.awt.Color(255, 255, 255));
         btn_estoque.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iEstoque.png"))); // NOI18N
         btn_estoque.setText("Estoque");
         btn_estoque.addActionListener(new java.awt.event.ActionListener() {
@@ -95,7 +112,9 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_faturamento.setBackground(new java.awt.Color(198, 225, 238));
+        btn_faturamento.setBackground(new java.awt.Color(102, 102, 0));
+        btn_faturamento.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_faturamento.setForeground(new java.awt.Color(255, 255, 255));
         btn_faturamento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iFaturamento.png"))); // NOI18N
         btn_faturamento.setText("Faturamento");
 

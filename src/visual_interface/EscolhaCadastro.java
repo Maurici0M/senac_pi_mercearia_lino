@@ -31,11 +31,12 @@ public class EscolhaCadastro extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("O que iremos cadastrar?");
 
-        jPanel2.setBackground(new java.awt.Color(198, 225, 238));
+        jPanel2.setBackground(new java.awt.Color(0, 204, 204));
         jPanel2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        btn_voltar.setBackground(new java.awt.Color(198, 225, 238));
+        btn_voltar.setBackground(new java.awt.Color(0, 102, 204));
         btn_voltar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_voltar.setForeground(new java.awt.Color(255, 255, 255));
         btn_voltar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iVoltar.png"))); // NOI18N
         btn_voltar.setText("Voltar");
         btn_voltar.addActionListener(new java.awt.event.ActionListener() {
@@ -44,8 +45,9 @@ public class EscolhaCadastro extends javax.swing.JFrame {
             }
         });
 
-        btn_produto.setBackground(new java.awt.Color(198, 225, 238));
+        btn_produto.setBackground(new java.awt.Color(204, 102, 0));
         btn_produto.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_produto.setForeground(new java.awt.Color(255, 255, 255));
         btn_produto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iProdutos.png"))); // NOI18N
         btn_produto.setText("Produtos");
         btn_produto.addActionListener(new java.awt.event.ActionListener() {
@@ -54,8 +56,9 @@ public class EscolhaCadastro extends javax.swing.JFrame {
             }
         });
 
-        btn_fornecedor.setBackground(new java.awt.Color(198, 225, 238));
+        btn_fornecedor.setBackground(new java.awt.Color(76, 0, 153));
         btn_fornecedor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_fornecedor.setForeground(new java.awt.Color(255, 255, 255));
         btn_fornecedor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iFornecedores.png"))); // NOI18N
         btn_fornecedor.setText("Fornecedor");
         btn_fornecedor.addActionListener(new java.awt.event.ActionListener() {
@@ -84,8 +87,8 @@ public class EscolhaCadastro extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGap(37, 37, 37)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_produto)
-                    .addComponent(btn_fornecedor))
+                    .addComponent(btn_produto, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_fornecedor, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
                 .addComponent(btn_voltar)
                 .addGap(34, 34, 34))
@@ -116,7 +119,7 @@ public class EscolhaCadastro extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(157, Short.MAX_VALUE))
+                .addContainerGap(138, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

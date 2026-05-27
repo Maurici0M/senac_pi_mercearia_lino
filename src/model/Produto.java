@@ -52,6 +52,24 @@ public class Produto {
         this.unidade_medida = unidade_medida;
         this.quantidade_medida = quantidade_medida;
     }
+    
+    public Produto( 
+            int id,
+            String nome, 
+            double valor_unitario,
+            String categoria, 
+            int fk_id_fabricante,
+            String unidade_medida,
+            float quantidade_medida
+    ) {
+        this.id = id;
+        this.nome = nome;
+        this.valor_unitario = valor_unitario;
+        this.categoria = categoria;
+        this.fk_id_fabricante = fk_id_fabricante;
+        this.unidade_medida = unidade_medida;
+        this.quantidade_medida = quantidade_medida;
+    }
 
     //Getters
     

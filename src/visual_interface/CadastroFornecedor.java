@@ -100,7 +100,7 @@ public class CadastroFornecedor extends javax.swing.JFrame {
             PainelCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PainelCabecalhoLayout.createSequentialGroup()
                 .addGap(159, 159, 159)
-                .addComponent(lbl_name_page_active, javax.swing.GroupLayout.DEFAULT_SIZE, 291, Short.MAX_VALUE)
+                .addComponent(lbl_name_page_active, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE)
                 .addGap(164, 164, 164))
         );
         PainelCabecalhoLayout.setVerticalGroup(
@@ -134,7 +134,7 @@ public class CadastroFornecedor extends javax.swing.JFrame {
                     .addGroup(PainelLabelInformacaoLayout.createSequentialGroup()
                         .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addContainerGap())
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 247, Short.MAX_VALUE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 168, Short.MAX_VALUE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
         PainelLabelInformacaoLayout.setVerticalGroup(
@@ -157,7 +157,7 @@ public class CadastroFornecedor extends javax.swing.JFrame {
         PainelInputDados.setLayout(PainelInputDadosLayout);
         PainelInputDadosLayout.setHorizontalGroup(
             PainelInputDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(txt_nome)
+            .addComponent(txt_nome, javax.swing.GroupLayout.DEFAULT_SIZE, 396, Short.MAX_VALUE)
             .addComponent(txt_telefone_primario)
             .addComponent(txt_telefone_secundario)
             .addComponent(txt_site)
@@ -191,6 +191,7 @@ public class CadastroFornecedor extends javax.swing.JFrame {
 
         btn_excluir.setBackground(new java.awt.Color(220, 38, 38));
         btn_excluir.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_excluir.setForeground(new java.awt.Color(255, 255, 255));
         btn_excluir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iExcluir.png"))); // NOI18N
         btn_excluir.setText("Excluir");
         btn_excluir.addActionListener(new java.awt.event.ActionListener() {
@@ -199,8 +200,9 @@ public class CadastroFornecedor extends javax.swing.JFrame {
             }
         });
 
-        btn_editar.setBackground(new java.awt.Color(198, 225, 238));
+        btn_editar.setBackground(new java.awt.Color(0, 102, 102));
         btn_editar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_editar.setForeground(new java.awt.Color(255, 255, 255));
         btn_editar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iEditar.png"))); // NOI18N
         btn_editar.setText("Editar");
         btn_editar.addActionListener(new java.awt.event.ActionListener() {
@@ -214,13 +216,11 @@ public class CadastroFornecedor extends javax.swing.JFrame {
         PainelTabelaLayout.setHorizontalGroup(
             PainelTabelaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PainelTabelaLayout.createSequentialGroup()
-                .addComponent(jScrollPane3)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 613, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PainelTabelaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btn_excluir)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PainelTabelaLayout.createSequentialGroup()
-                        .addComponent(btn_editar)
-                        .addContainerGap())))
+                .addGroup(PainelTabelaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btn_excluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btn_editar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
         PainelTabelaLayout.setVerticalGroup(
             PainelTabelaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -238,6 +238,7 @@ public class CadastroFornecedor extends javax.swing.JFrame {
 
         btn_salvar.setBackground(new java.awt.Color(22, 163, 74));
         btn_salvar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_salvar.setForeground(new java.awt.Color(255, 255, 255));
         btn_salvar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iSalvar.png"))); // NOI18N
         btn_salvar.setText("Salvar");
         btn_salvar.addActionListener(new java.awt.event.ActionListener() {
@@ -246,8 +247,9 @@ public class CadastroFornecedor extends javax.swing.JFrame {
             }
         });
 
-        btn_voltar.setBackground(new java.awt.Color(198, 225, 238));
+        btn_voltar.setBackground(new java.awt.Color(0, 102, 204));
         btn_voltar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_voltar.setForeground(new java.awt.Color(255, 255, 255));
         btn_voltar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iVoltar.png"))); // NOI18N
         btn_voltar.setText("Voltar");
         btn_voltar.addActionListener(new java.awt.event.ActionListener() {
@@ -265,16 +267,17 @@ public class CadastroFornecedor extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(PainelCabecalho, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(PainelLabelInformacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btn_voltar))
+                        .addGap(19, 19, 19)
+                        .addComponent(btn_voltar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 490, Short.MAX_VALUE)
+                        .addComponent(btn_salvar)
+                        .addGap(15, 15, 15))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(PainelLabelInformacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(PainelInputDados, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(btn_salvar)
-                                .addGap(15, 15, 15)))))
+                        .addComponent(PainelInputDados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
             .addComponent(PainelTabela, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
@@ -393,10 +396,6 @@ public class CadastroFornecedor extends javax.swing.JFrame {
     public void listarFabricantes() {
         //sempre que a lista for chamada, os inputs caso tenham dados serao limpos
         limparImputs();
-
-        //DefaultTableModel tabela = (DefaultTableModel) t_lista_fabricantes.getModel();
-        //zera as linhas da tabela para atualziar sem duplicar as informacoes
-        //tabela.setNumRows(0);
         
         String[] colunas = {"ID", "Nome", "Telefone", "Telefone_2", "Site"};
 
