@@ -183,9 +183,22 @@ public class DAOFabricante extends javax.swing.JFrame {
                 "DELETE FROM telefone " 
                 + 
                 "WHERE telefone.id = ?;";
+        
+        String sqlDeleteProduto = 
+                "DELETE FROM produto " 
+                + 
+                "WHERE fk_id_fabricante = ?";
 
         try {
             this.sqlConnection.setAutoCommit(false);
+            
+            //deletando todos os produtos atrelados ao fabricante para nao travar o comando sql
+            PreparedStatement stmlDeletarProdutosFabricante = this.sqlConnection.prepareStatement(
+                    sqlDeleteProduto
+            );
+            
+            stmlDeletarProdutosFabricante.setInt(1, idFabricante);
+            stmlDeletarProdutosFabricante.executeUpdate();
             
             //deletando fabricante para nao bugar na chave estrangeira
             PreparedStatement stmlDeletarDadosFabricante = this.sqlConnection.prepareStatement(
@@ -220,6 +233,8 @@ public class DAOFabricante extends javax.swing.JFrame {
                     this, 
                     "Mil desculpas! Ocorreu um erro ao excluir os dados. Por favor, tente novamente, e se persistir, reporte esse erro."
             );
+            
+            System.out.println("erro: " + e.getMessage());
         }
     }
 

@@ -96,4 +96,11 @@ public class DAOProduto extends javax.swing.JFrame {
         }
     }
     
+    public void deleteDadosProduto( ) {
+        String sqlDeleteProduto = "DELETE FROM produto WHERE id = ?;";
+        
+        
+        
+    }
+    
 }

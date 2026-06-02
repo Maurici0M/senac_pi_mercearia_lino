@@ -12,22 +12,22 @@ public class Produto {
     private int fk_id_fabricante;
     private String unidade_medida;
     private float quantidade_medida;
-    
+
     private Estoque estoque;
-    
+
     private Fabricante fabricante;
 
     //Construtor PADRAO Exposto
     public Produto() {
-    
+
     }
-    
+
     //Construtor PREENCHIDO
     public Produto(
-            int id, 
-            String nome, 
+            int id,
+            String nome,
             double valor_unitario,
-            String categoria, 
+            String categoria,
             float quantidade_medida
     ) {
         this.id = id;
@@ -36,11 +36,11 @@ public class Produto {
         this.categoria = categoria;
         this.quantidade_medida = quantidade_medida;
     }
-    
-    public Produto( 
-            String nome, 
+
+    public Produto(
+            String nome,
             double valor_unitario,
-            String categoria, 
+            String categoria,
             int fk_id_fabricante,
             String unidade_medida,
             float quantidade_medida
@@ -52,12 +52,12 @@ public class Produto {
         this.unidade_medida = unidade_medida;
         this.quantidade_medida = quantidade_medida;
     }
-    
-    public Produto( 
+
+    public Produto(
             int id,
-            String nome, 
+            String nome,
             double valor_unitario,
-            String categoria, 
+            String categoria,
             int fk_id_fabricante,
             String unidade_medida,
             float quantidade_medida
@@ -72,15 +72,14 @@ public class Produto {
     }
 
     //Getters
-    
     public Fabricante getFabricante() {
         return fabricante;
     }
-    
+
     public Estoque getEstoque() {
         return this.estoque;
     }
-    
+
     public int getId() {
         return this.id;
     }
@@ -88,7 +87,7 @@ public class Produto {
     public String getNome() {
         return this.nome;
     }
-    
+
     public String getUnidadeMedida() {
         return this.unidade_medida;
     }
@@ -104,7 +103,7 @@ public class Produto {
     public float getQuantidade_medida() {
         return this.quantidade_medida;
     }
-    
+
     public int getFk_id_fabricante() {
         return this.fk_id_fabricante;
     }
@@ -113,11 +112,11 @@ public class Produto {
     public Fabricante setFabricante(Fabricante fabricante) {
         return this.fabricante = fabricante;
     }
-    
+
     public Estoque setEstoque(Estoque estoque) {
         return this.estoque = estoque;
     }
-    
+
     public void setId(int id) {
         this.id = id;
     }
@@ -137,13 +136,18 @@ public class Produto {
     public void setQuantidade_medida(float quantidade_medida) {
         this.quantidade_medida = quantidade_medida;
     }
-    
+
     public int setFk_id_fabricante(int id) {
         return this.fk_id_fabricante = id;
     }
-    
+
     public String setUnidadeMedida(String unidade_medida) {
         return this.unidade_medida = unidade_medida;
+    }
+
+    @Override
+    public String toString() {
+        return this.nome; // O ComboBox usará isso para exibir na interface
     }
 
 }

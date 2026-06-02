@@ -2,13 +2,8 @@ package visual_interface;
 
 import enums.DatePatterns;
 import formatters.DateFormatter;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 public class Inicio extends javax.swing.JFrame {
-    
-    ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
     
     DateFormatter formatador = new DateFormatter();
     
@@ -18,14 +13,8 @@ public class Inicio extends javax.swing.JFrame {
         setExtendedState(
             CadastroFornecedor.MAXIMIZED_BOTH
         );
-        
+    
         l_data_hora.setText(formatador.dateTimeFormatter(DatePatterns.DATA_HORA_E_SEGUNDOS));
-        
-        Runnable tarefa = () -> {
-            l_data_hora.setText(formatador.dateTimeFormatter(DatePatterns.DATA_HORA_E_SEGUNDOS));
-        };
-        
-        scheduler.scheduleAtFixedRate(tarefa, 0, 1, TimeUnit.SECONDS);
     }
 
     @SuppressWarnings("unchecked")
@@ -47,13 +36,15 @@ public class Inicio extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        P_CONTAINER_MSG_INICIAL.setBackground(new java.awt.Color(198, 225, 238));
+        P_CONTAINER_MSG_INICIAL.setBackground(new java.awt.Color(60, 101, 207));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Mercearia Lino");
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Seja bem-vindo!");
 
@@ -78,7 +69,7 @@ public class Inicio extends javax.swing.JFrame {
                 .addContainerGap(39, Short.MAX_VALUE))
         );
 
-        btn_vendas.setBackground(new java.awt.Color(0, 153, 0));
+        btn_vendas.setBackground(new java.awt.Color(77, 63, 184));
         btn_vendas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btn_vendas.setForeground(new java.awt.Color(255, 255, 255));
         btn_vendas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iVendas.png"))); // NOI18N
@@ -90,7 +81,7 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_cadastro.setBackground(new java.awt.Color(153, 76, 0));
+        btn_cadastro.setBackground(new java.awt.Color(154, 154, 255));
         btn_cadastro.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btn_cadastro.setForeground(new java.awt.Color(255, 255, 255));
         btn_cadastro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iCadastro.png"))); // NOI18N
@@ -101,7 +92,7 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_estoque.setBackground(new java.awt.Color(0, 51, 102));
+        btn_estoque.setBackground(new java.awt.Color(0, 0, 204));
         btn_estoque.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btn_estoque.setForeground(new java.awt.Color(255, 255, 255));
         btn_estoque.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iEstoque.png"))); // NOI18N
@@ -112,11 +103,16 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
 
-        btn_faturamento.setBackground(new java.awt.Color(102, 102, 0));
+        btn_faturamento.setBackground(new java.awt.Color(230, 169, 76));
         btn_faturamento.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btn_faturamento.setForeground(new java.awt.Color(255, 255, 255));
         btn_faturamento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/iFaturamento.png"))); // NOI18N
         btn_faturamento.setText("Faturamento");
+        btn_faturamento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_faturamentoActionPerformed(evt);
+            }
+        });
 
         jLabel3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -157,25 +153,24 @@ public class Inicio extends javax.swing.JFrame {
             .addGroup(P_CONTAINERLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(P_CONTAINERLayout.createSequentialGroup()
-                        .addComponent(P_CONTAINER_MSG_INICIAL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())
+                    .addComponent(P_CONTAINER_MSG_INICIAL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(P_CONTAINERLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(P_CONTAINERLayout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(btn_faturamento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btn_estoque, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btn_cadastro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btn_vendas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, P_CONTAINERLayout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 124, Short.MAX_VALUE)
-                                .addComponent(l_data_hora, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap())))))
+                                .addGap(0, 112, Short.MAX_VALUE)
+                                .addComponent(l_data_hora, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(P_CONTAINERLayout.createSequentialGroup()
+                                .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(btn_estoque, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btn_cadastro, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE)
+                                        .addComponent(btn_vendas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(btn_faturamento))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addContainerGap())
         );
         P_CONTAINERLayout.setVerticalGroup(
             P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -186,15 +181,14 @@ public class Inicio extends javax.swing.JFrame {
                 .addGroup(P_CONTAINERLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(P_CONTAINERLayout.createSequentialGroup()
                         .addComponent(l_data_hora)
-                        .addGap(43, 43, 43)
-                        .addComponent(btn_vendas)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
+                        .addComponent(btn_vendas, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btn_cadastro)
+                        .addComponent(btn_cadastro, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btn_estoque)
-                        .addGap(18, 18, 18)
-                        .addComponent(btn_faturamento)
-                        .addGap(0, 47, Short.MAX_VALUE))
+                        .addComponent(btn_estoque, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(24, 24, 24)
+                        .addComponent(btn_faturamento, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -209,7 +203,9 @@ public class Inicio extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(P_CONTAINER, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(P_CONTAINER, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 56, Short.MAX_VALUE))
         );
 
         pack();
@@ -220,12 +216,16 @@ public class Inicio extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_cadastroActionPerformed
 
     private void btn_vendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_vendasActionPerformed
-        // TODO add your handling code here:
+        renderizaTelaVendas();
     }//GEN-LAST:event_btn_vendasActionPerformed
 
     private void btn_estoqueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_estoqueActionPerformed
         renderizaTelaEstoque();
     }//GEN-LAST:event_btn_estoqueActionPerformed
+
+    private void btn_faturamentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_faturamentoActionPerformed
+        renderizaTelaFaturamento();
+    }//GEN-LAST:event_btn_faturamentoActionPerformed
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -233,6 +233,22 @@ public class Inicio extends javax.swing.JFrame {
                 new Inicio().setVisible(true);
             }
         });
+    }
+    
+    public void renderizaTelaFaturamento() {
+        Faturamento telaFaturamento = new Faturamento();
+            
+        telaFaturamento.setVisible(true);
+        
+        this.setVisible(false);
+    }
+    
+    public void renderizaTelaVendas() {
+        Vendas telaVendas = new Vendas();
+            
+        telaVendas.setVisible(true);
+        
+        this.setVisible(false);
     }
     
     public void renderizaTelaCadastro() {
@@ -244,7 +260,7 @@ public class Inicio extends javax.swing.JFrame {
     }
     
     public void renderizaTelaEstoque() {
-        Estoque telaEstoque = new Estoque();
+        DadosEstoque telaEstoque = new DadosEstoque();
             
         telaEstoque.setVisible(true);
         

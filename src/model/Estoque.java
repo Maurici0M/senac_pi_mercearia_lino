@@ -26,6 +26,16 @@ public class Estoque {
         this.data_vencimento = data_vencimento;
         this.dataAtualizacao = dataAtualizacao;
     }
+    
+    public Estoque(
+            int fk_id_produto, 
+            int quantidade,
+            Date dataAtualizacao
+    ) {
+        this.fk_id_produto = fk_id_produto;
+        this.quantidade = quantidade;
+        this.dataAtualizacao = dataAtualizacao;
+    }
 
     //GETTER
     public Fabricante getFabricante() {
