@@ -24,31 +24,17 @@ public class DAOFaturamento {
 
     public List<Venda> selectAllVendas() {
         String sqlSelectVendas = 
-                "SELECT * " +
-                /*+
-                "v.numero_venda AS numero_venda, " 
-                +
-                "f.nome AS fabricante, " 
-                +
-                "p.nome AS produto, " 
-                +
-                "p.categoria AS categoria, " 
-                +
-                "e.quantidade AS quantidade, " 
-                +
-                "p.valor_unitario AS valor_unitario " 
-                +*/
+                "SELECT v.*, p.*, f.*, e.*" +
+              
                 "FROM venda AS v " 
                 +
-                "INNER JOIN produto AS p " 
+                "INNER JOIN produto AS p ON v.fk_id_produto = p.id " 
                 +
-                "INNER JOIN FABRICANTE AS f " 
+                "INNER JOIN fabricante AS f ON p.fk_id_fabricante = f.id " 
                 +
-                "INNER JOIN estoque AS e " 
+                "INNER JOIN estoque AS e ON e.fk_id_produto = p.id " 
                 +
-                "WHERE f.id = p.fk_id_fabricante " 
-                +
-                "AND v.fk_id_produto AND e.fk_id_produto = p.id;";
+                "ORDER BY v.data_venda DESC; "; 
         
         List<Venda> listaVendas = new ArrayList<>();
         

@@ -5,6 +5,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.Date;
 import utils.ModalUtil;
 
 public class DAOVendas extends javax.swing.JFrame {
@@ -18,10 +20,12 @@ public class DAOVendas extends javax.swing.JFrame {
     }
 
     public void insertItemVenda(int numeroVenda, int idProduto, int qtd) throws SQLException {
-        String sqlVenda = "INSERT INTO venda(numero_venda, fk_id_produto, quantidade) VALUES (?, ?, ?)";
+        String sqlVenda = "INSERT INTO venda(data_venda, numero_venda, fk_id_produto, quantidade) VALUES (?, ?, ?, ?)";
         String sqlEstoque = "UPDATE estoque SET quantidade = quantidade - ? WHERE fk_id_produto = ?";
 
-        // Executa sem fechar a conexão ou commitar
+        Date data = new Date();
+        
+        
         try (
                 PreparedStatement psVenda = sqlConnection.prepareStatement(sqlVenda);
                 PreparedStatement psEstoque = sqlConnection.prepareStatement(sqlEstoque)
@@ -29,9 +33,10 @@ public class DAOVendas extends javax.swing.JFrame {
             
             sqlConnection.setAutoCommit(false);
             
-            psVenda.setInt(1, numeroVenda);
-            psVenda.setInt(2, idProduto);
-            psVenda.setInt(3, qtd);
+            psVenda.setDate(1, new java.sql.Date(data.getTime()));
+            psVenda.setInt(2, numeroVenda);
+            psVenda.setInt(3, idProduto);
+            psVenda.setInt(4, qtd);
             psVenda.executeUpdate();
 
             psEstoque.setInt(1, qtd);

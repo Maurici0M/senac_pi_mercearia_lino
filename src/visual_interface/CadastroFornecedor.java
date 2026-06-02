@@ -398,10 +398,6 @@ public class CadastroFornecedor extends javax.swing.JFrame {
     public void listarFabricantes() {
         //sempre que a lista for chamada, os inputs caso tenham dados serao limpos
         limparImputs();
-
-        //DefaultTableModel tabela = (DefaultTableModel) t_lista_fabricantes.getModel();
-        //zera as linhas da tabela para atualziar sem duplicar as informacoes
-        //tabela.setNumRows(0);
         
         String[] colunas = {"ID", "Nome", "Telefone", "Telefone_2", "Site"};
 

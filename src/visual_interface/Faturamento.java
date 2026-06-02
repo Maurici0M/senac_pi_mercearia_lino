@@ -13,7 +13,7 @@ public class Faturamento extends javax.swing.JFrame {
     
     DAOFaturamento dFaturamento = new DAOFaturamento();
     
-    List<Venda> listaVendas = dFaturamento.selectAllVendas();
+    List<Venda> listaVendas;
     
     CalculosUtil calculos = new CalculosUtil();
 
@@ -151,7 +151,7 @@ public class Faturamento extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btn_voltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_voltarActionPerformed
-        //renderizaTelaInicial();
+        renderizaTelaInicial();
     }//GEN-LAST:event_btn_voltarActionPerformed
 
     public static void main(String args[]) {
@@ -162,6 +162,14 @@ public class Faturamento extends javax.swing.JFrame {
         });
     }
     
+    public void renderizaTelaInicial() {
+        Inicio telaInicial = new Inicio();
+            
+        telaInicial.setVisible(true);
+        
+        this.setVisible(false);
+    }
+    
     public void listaVendas() {
        
         listarProdutos();
@@ -169,7 +177,15 @@ public class Faturamento extends javax.swing.JFrame {
     
     public void listarProdutos() {
 
-        String[] colunas = {"DATA VENDA" ,"NÚMERO VENDA", "FABRICANTE", "PRODUTO", "CATEGORIA", "VALOR UNITÁRIO", "VALOR TOTAL"};
+        String[] colunas = {
+            "DATA VENDA",
+            "NÚMERO VENDA", 
+            "FABRICANTE", 
+            "PRODUTO", 
+            "CATEGORIA", 
+            "VALOR UNITÁRIO", 
+            "VALOR TOTAL"
+        };
 
         DefaultTableModel modeloBloqueado = new DefaultTableModel(null, colunas) {
             @Override
@@ -180,6 +196,12 @@ public class Faturamento extends javax.swing.JFrame {
 
         // adiciona a configuracao para nao permitir editar dados diretos na tabela
         t_vendas.setModel(modeloBloqueado);
+        
+        //limpa a lista antes de preencher, para caso haja algo nela nao duplicar os valores
+        //this.listaVendas.clear();
+        
+        //preenche a lista
+        this.listaVendas = dFaturamento.selectAllVendas();
 
         for (Venda venda : listaVendas) {
             modeloBloqueado.addRow(new Object[]{
